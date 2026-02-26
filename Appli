@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>System Error</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; background: black; overflow: hidden; display: flex; justify-content: center; align-items: center; }
+        #troll { display: none; width: 100vw; height: 100vh; object-fit: contain; }
+        #overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 999; }
+    </style>
+</head>
+<body>
+    <div id="overlay"></div>
+    <img id="troll" src="https://i.ibb.co/LhyMzm9G/IMG-0081.jpg">
+    <audio id="son" loop src="https://www.myinstants.com/media/sounds/packing-loudest.mp3"></audio>
+    <script>
+        document.getElementById('overlay').onclick = function() {
+            this.style.display = 'none';
+            document.getElementById('troll').style.display = 'block';
+            document.getElementById('son').play();
+            if(navigator.vibrate) setInterval(() => { navigator.vibrate([500, 500]); }, 1000);
+        };
+    </script>
+</body>
+</html>
